@@ -1,0 +1,73 @@
+<view class="container result-page">
+  <!-- 中奖页面 -->
+  <view wx:if="{{isWinner}}" class="winner-page">
+    <!-- 烟花背景 -->
+    <view class="fireworks-bg">
+      <view class="fw fw1"></view>
+      <view class="fw fw2"></view>
+      <view class="fw fw3"></view>
+      <view class="fw fw4"></view>
+      <view class="fw fw5"></view>
+      <view class="fw fw6"></view>
+      <view class="fw fw7"></view>
+      <view class="fw fw8"></view>
+    </view>
+
+    <!-- 中奖信息 -->
+    <view class="result-content">
+      <view class="confetti-text">🎊</view>
+      <text class="congrats-text">恭喜中奖！</text>
+
+      <view class="prize-showcase">
+        <view class="prize-glow"></view>
+        <text class="prize-emoji">🏆</text>
+        <text class="prize-name-display">{{wonPrizes[0].prizeName}}</text>
+      </view>
+
+      <!-- 所有中奖记录 -->
+      <view class="all-prizes" wx:if="{{wonPrizes.length > 1}}">
+        <text class="all-prizes-title">全部奖品</text>
+        <view class="prize-record" wx:for="{{wonPrizes}}" wx:key="index">
+          <text class="record-round">第{{item.round}}轮</text>
+          <text class="record-name">{{item.prizeName}}</text>
+        </view>
+      </view>
+
+      <!-- 领奖说明 -->
+      <view class="card claim-card">
+        <text class="claim-title">📋 领奖说明</text>
+        <text class="claim-text">请联系活动主办方领取奖品，凭此页面截图核验身份。</text>
+      </view>
+
+      <!-- 分享 -->
+      <button class="btn btn-accent btn-lg btn-round share-btn" open-type="share">
+        🎉 分享好运
+      </button>
+    </view>
+  </view>
+
+  <!-- 未中奖页面 -->
+  <view wx:elif="{{!isWinner}}" class="loser-page">
+    <view class="result-content">
+      <text class="thanks-emoji">💫</text>
+      <text class="thanks-text">感谢参与</text>
+      <text class="thanks-subtitle">虽然这次没有中奖，但好运会一直陪着你</text>
+
+      <!-- 参与奖 -->
+      <view class="card participation-result" wx:if="{{hasParticipationPrize}}">
+        <text class="pr-icon">🎁</text>
+        <text class="pr-title">你获得了参与奖</text>
+        <text class="pr-name">{{participationPrizeName}}</text>
+      </view>
+
+      <button class="btn btn-outline btn-lg btn-round" open-type="share" style="margin-top: 40rpx;">
+        分享给朋友
+      </button>
+    </view>
+  </view>
+
+  <!-- 底部活动名 -->
+  <view class="result-footer">
+    <text class="footer-act-name">{{activity.name}}</text>
+  </view>
+</view>

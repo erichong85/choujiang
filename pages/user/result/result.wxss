@@ -1,0 +1,237 @@
+.result-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* === 中奖页 === */
+.winner-page {
+  position: relative;
+}
+
+.fireworks-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fw {
+  position: absolute;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+}
+
+.fw1 { top: 8%; left: 12%; background: #ff6b6b; animation: fireworkBurst 2s ease-out infinite; animation-delay: 0s; }
+.fw2 { top: 15%; right: 15%; background: #ffd93d; animation: fireworkBurst 2s ease-out infinite; animation-delay: 0.4s; }
+.fw3 { top: 5%; left: 45%; background: #6bcb77; animation: fireworkBurst 2s ease-out infinite; animation-delay: 0.8s; }
+.fw4 { top: 25%; left: 8%; background: #4d96ff; animation: fireworkBurst 2s ease-out infinite; animation-delay: 0.2s; }
+.fw5 { top: 12%; right: 8%; background: #ff6b9d; animation: fireworkBurst 2s ease-out infinite; animation-delay: 0.6s; }
+.fw6 { top: 20%; left: 65%; background: #c084fc; animation: fireworkBurst 2s ease-out infinite; animation-delay: 1s; }
+.fw7 { top: 30%; right: 30%; background: #fbbf24; animation: fireworkBurst 2s ease-out infinite; animation-delay: 1.2s; }
+.fw8 { top: 3%; left: 25%; background: #34d399; animation: fireworkBurst 2s ease-out infinite; animation-delay: 0.3s; }
+
+@keyframes fireworkBurst {
+  0% { transform: scale(0); opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+  50% {
+    transform: scale(2.5); opacity: 0.7;
+    box-shadow:
+      20rpx -30rpx 0 currentColor, -20rpx -25rpx 0 currentColor,
+      30rpx 10rpx 0 currentColor, -30rpx 15rpx 0 currentColor,
+      10rpx 30rpx 0 currentColor, -10rpx -40rpx 0 currentColor;
+  }
+  100% { transform: scale(3); opacity: 0; box-shadow: 40rpx -60rpx 0 transparent, -40rpx -50rpx 0 transparent, 60rpx 20rpx 0 transparent; }
+}
+
+.result-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 60rpx;
+}
+
+.confetti-text {
+  font-size: 80rpx;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.congrats-text {
+  font-size: 52rpx;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin: 16rpx 0 40rpx;
+  display: block;
+}
+
+/* 奖品展示 */
+.prize-showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 60rpx;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 2rpx solid rgba(255, 215, 0, 0.3);
+  margin-bottom: 32rpx;
+  width: 80%;
+}
+
+.prize-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250rpx;
+  height: 250rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.prize-emoji {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+  position: relative;
+  z-index: 1;
+  animation: float 3s ease-in-out infinite;
+}
+
+.prize-name-display {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: var(--accent);
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+/* 多奖品 */
+.all-prizes {
+  width: 100%;
+  margin-bottom: 24rpx;
+}
+
+.all-prizes-title {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.prize-record {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 12rpx 20rpx;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  margin-bottom: 8rpx;
+  border: 1rpx solid var(--border);
+}
+
+.record-round {
+  font-size: 24rpx;
+  color: var(--primary-light);
+  font-weight: 600;
+}
+
+.record-name {
+  font-size: 26rpx;
+  color: var(--text-primary);
+}
+
+/* 领奖 */
+.claim-card {
+  width: 100%;
+  text-align: center;
+}
+
+.claim-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.claim-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.share-btn {
+  width: 80%;
+  margin-top: 32rpx;
+}
+
+/* === 未中奖页 === */
+.loser-page .result-content {
+  padding-top: 120rpx;
+}
+
+.thanks-emoji {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  animation: float 4s ease-in-out infinite;
+}
+
+.thanks-text {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.thanks-subtitle {
+  font-size: 26rpx;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 40rpx;
+  display: block;
+}
+
+.participation-result {
+  text-align: center;
+  padding: 40rpx;
+  width: 80%;
+  background: rgba(245, 158, 11, 0.05);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.pr-icon {
+  font-size: 56rpx;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.pr-title {
+  font-size: 28rpx;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.pr-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+}
+
+/* 底部 */
+.result-footer {
+  text-align: center;
+  padding: 60rpx 0 40rpx;
+}
+
+.footer-act-name {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}

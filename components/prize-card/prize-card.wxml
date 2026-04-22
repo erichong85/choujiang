@@ -1,0 +1,11 @@
+<view class="prize-card {{mode === 'compact' ? 'compact' : ''}}">
+  <view class="prize-level">
+    <text class="level-badge">{{levelText}}</text>
+  </view>
+  <view class="prize-icon">🎁</view>
+  <view class="prize-info">
+    <text class="prize-name">{{name}}</text>
+    <text class="prize-qty">共 {{quantity}} 份{{remaining !== undefined ? '，剩余 ' + remaining + ' 份' : ''}}</text>
+    <text class="prize-desc" wx:if="{{description}}">{{description}}</text>
+  </view>
+</view>

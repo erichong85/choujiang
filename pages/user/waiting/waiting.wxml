@@ -1,0 +1,60 @@
+<view class="container waiting-page">
+  <!-- 动态背景 -->
+  <view class="bg-particles">
+    <view class="particle p1"></view>
+    <view class="particle p2"></view>
+    <view class="particle p3"></view>
+    <view class="particle p4"></view>
+    <view class="particle p5"></view>
+  </view>
+
+  <!-- 等待动画 -->
+  <view class="waiting-content">
+    <view class="waiting-anim">
+      <view class="orbit">
+        <view class="orbit-dot d1"></view>
+        <view class="orbit-dot d2"></view>
+        <view class="orbit-dot d3"></view>
+      </view>
+      <text class="waiting-emoji">🎰</text>
+    </view>
+
+    <text class="waiting-title">等待开奖中...</text>
+    <text class="waiting-subtitle">{{activity.name}}</text>
+
+    <!-- 实时人数 -->
+    <view class="live-count card">
+      <text class="count-label">当前参与人数</text>
+      <text class="count-number">{{participantCount}}</text>
+    </view>
+
+    <!-- 奖品预览 -->
+    <view class="prizes-preview">
+      <text class="preview-title">🎁 奖品</text>
+      <view class="preview-list">
+        <view class="preview-item" wx:for="{{activity.prizes}}" wx:key="index">
+          <text class="preview-level">{{index + 1}}等奖</text>
+          <text class="preview-name">{{item.name}}</text>
+          <text class="preview-qty">×{{item.quantity}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 状态提示 -->
+    <view class="status-msg" wx:if="{{myStatus === 'won'}}">
+      <text class="status-icon">🎉</text>
+      <text class="status-text">恭喜！你已中奖</text>
+      <view class="btn btn-accent btn-round" bindtap="goResult" style="margin-top: 16rpx;">
+        查看中奖结果
+      </view>
+    </view>
+
+    <view class="status-msg" wx:if="{{myStatus === 'not_won' && activity.status === 'ended'}}">
+      <text class="status-icon">😊</text>
+      <text class="status-text">活动已结束，感谢参与</text>
+      <view class="btn btn-outline btn-round" bindtap="goResult" style="margin-top: 16rpx;">
+        查看结果
+      </view>
+    </view>
+  </view>
+</view>

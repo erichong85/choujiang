@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/admin/list/list",
+    "pages/admin/create/create",
+    "pages/admin/console/console",
+    "pages/admin/qrcode/qrcode",
+    "pages/user/join/join",
+    "pages/user/waiting/waiting",
+    "pages/user/result/result"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "navigationBarTitleText": "幸运抽奖",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0f0f23",
+    "backgroundTextStyle": "light"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

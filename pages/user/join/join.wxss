@@ -1,0 +1,237 @@
+.act-hero {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.act-hero .hero-emoji {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: 16rpx;
+  animation: float 3s ease-in-out infinite;
+}
+
+.act-hero .hero-title {
+  font-size: 44rpx;
+  font-weight: 900;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.act-hero .hero-desc {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 24rpx 0;
+  border: 1rpx solid var(--border);
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 44rpx;
+  font-weight: 800;
+  display: block;
+  background: linear-gradient(135deg, var(--accent), var(--primary-light));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 4rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: var(--border);
+}
+
+.time-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.time-label {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+.time-value {
+  font-size: 24rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.prizes-section {
+  margin-top: 8rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.participation-prize {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx 24rpx;
+  background: rgba(245, 158, 11, 0.05);
+  border-radius: var(--radius);
+  border: 1rpx dashed rgba(245, 158, 11, 0.3);
+}
+
+.pp-label {
+  font-size: 24rpx;
+  color: var(--accent);
+}
+
+.pp-name {
+  font-size: 26rpx;
+  color: var(--text-primary);
+}
+
+.join-btn {
+  margin-top: 40rpx;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.joined-notice {
+  text-align: center;
+  padding: 40rpx;
+  margin-top: 24rpx;
+}
+
+.joined-icon {
+  font-size: 64rpx;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.joined-text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--success);
+  display: block;
+}
+
+.ended-notice {
+  text-align: center;
+  margin-top: 24rpx;
+}
+
+/* 完善个人信息区 */
+.profile-setup {
+  margin-top: 24rpx;
+  background: linear-gradient(to bottom, rgba(239, 68, 68, 0.05), var(--bg-card));
+  border: 1rpx solid rgba(239, 68, 68, 0.2);
+}
+
+.profile-header {
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.profile-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.profile-desc {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+.profile-form {
+  border-top: 1rpx dashed var(--border);
+  padding-top: 24rpx;
+}
+
+.row-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--bg-body);
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  width: 120rpx;
+}
+
+.avatar-choose-btn {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2rpx solid var(--border);
+}
+
+.avatar-choose-btn::after {
+  display: none;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.nickname-input {
+  flex: 1;
+  text-align: right;
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+/* 已加入结构更新 */
+.joined-user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.joined-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--accent);
+  margin-bottom: 10rpx;
+  box-shadow: 0 4rpx 12rpx rgba(239, 68, 68, 0.2);
+}
+
+.joined-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}

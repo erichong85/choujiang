@@ -1,0 +1,131 @@
+<view class="container console-page">
+  <!-- 顶部信息栏 -->
+  <view class="console-header">
+    <view class="header-left">
+      <text class="act-title">{{activity.name}}</text>
+      <text class="tag {{activity.status === 'active' ? 'tag-success' : 'tag-warning'}}">
+        {{activity.status === 'active' ? '进行中' : '已发布'}}
+      </text>
+    </view>
+    <view class="header-right">
+      <text class="sound-toggle" bindtap="toggleSound">{{soundEnabled ? '🔊' : '🔇'}}</text>
+    </view>
+  </view>
+
+  <!-- 轮次进度 -->
+  <view class="round-progress card">
+    <view class="flex-between">
+      <text class="round-text">第 {{currentRound}} 轮</text>
+      <text class="round-stats">已完成 {{completedRounds}} / {{totalRounds}} 轮</text>
+    </view>
+    <view class="progress-bar" style="margin-top: 12rpx;">
+      <view class="progress-fill" style="width: {{totalRounds > 0 ? (completedRounds / totalRounds * 100) : 0}}%"></view>
+    </view>
+  </view>
+
+  <!-- 头像墙 -->
+  <view class="card">
+    <view class="flex-between" style="margin-bottom: 12rpx;">
+      <text class="card-title">参与者 · 奖池</text>
+      <text class="card-desc">可抽 {{eligibleCount}} 人</text>
+    </view>
+    <avatar-wall participants="{{eligible}}" animateIndex="{{highlightIndex}}" maxDisplay="{{24}}" />
+  </view>
+
+  <!-- 抽奖动画区 -->
+  <view class="card anim-card">
+    <draw-animation
+      id="drawAnim"
+      state="{{animState}}"
+      participants="{{eligible}}"
+      winners="{{currentWinners}}"
+      prizeName="{{currentPrizeName}}"
+      isGrandPrize="{{currentPrizeIndex === 0}}"
+      drawCount="{{drawCount}}"
+    />
+  </view>
+
+  <!-- 奖品选择器 -->
+  <view class="card" wx:if="{{drawState === 'idle'}}">
+    <text class="card-title">选择本轮奖品</text>
+    <view class="prize-selector">
+      <view
+        class="prize-option {{currentPrizeIndex === index ? 'selected' : ''}} {{item.remaining <= 0 ? 'exhausted' : ''}}"
+        wx:for="{{prizesWithRemaining}}"
+        wx:key="index"
+        bindtap="selectPrize"
+        data-index="{{index}}"
+      >
+        <text class="prize-opt-name">{{index + 1}}等奖：{{item.name}}</text>
+        <text class="prize-opt-remain">剩余 {{item.remaining}} / {{item.quantity}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮区 -->
+  <view class="action-area">
+    <!-- 开始抽奖 -->
+    <view
+      class="btn btn-accent btn-lg btn-round {{drawState !== 'idle' || currentPrizeIndex < 0 || eligibleCount === 0 ? 'btn-disabled' : ''}}"
+      bindtap="startDraw"
+      wx:if="{{drawState === 'idle'}}"
+    >
+      🎰 开始抽奖
+    </view>
+
+    <!-- 停止揭晓 -->
+    <view
+      class="btn btn-primary btn-lg btn-round"
+      bindtap="stopDraw"
+      wx:if="{{drawState === 'spinning'}}"
+    >
+      ✋ 停止揭晓
+    </view>
+
+    <!-- 确认中奖 -->
+    <view wx:if="{{drawState === 'result'}}">
+      <view class="btn btn-accent btn-lg btn-round" bindtap="confirmWinners">
+        ✅ 确认中奖
+      </view>
+      <view class="btn btn-outline btn-lg btn-round" bindtap="reroll" style="margin-top: 16rpx;">
+        🔄 重新抽取
+      </view>
+    </view>
+  </view>
+
+  <!-- 参与者不足提示 -->
+  <view class="card warning-card" wx:if="{{eligibleCount === 0 && participants.length > 0}}">
+    <text style="color: var(--warning);">⚠️ 奖池已无可抽人员，所有奖品已抽完或无候选人</text>
+  </view>
+  <view class="card warning-card" wx:if="{{participants.length === 0}}">
+    <text style="color: var(--warning);">⚠️ 暂无参与者，请等待参与者扫码报名</text>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="history-section" wx:if="{{drawRecords.length > 0}}">
+    <view class="section-header" bindtap="toggleHistory">
+      <text class="card-title">📜 抽奖记录</text>
+      <text class="toggle-icon">{{showHistory ? '▲' : '▼'}}</text>
+    </view>
+    <view class="history-list" wx:if="{{showHistory}}">
+      <view class="history-item card" wx:for="{{drawRecords}}" wx:key="id">
+        <view class="hist-header">
+          <text class="hist-round">第{{item.roundNumber}}轮</text>
+          <text class="hist-prize">{{item.prizeName}}</text>
+        </view>
+        <view class="hist-winners">
+          <text class="hist-winner" wx:for="{{item.winnerNames}}" wx:for-item="name" wx:key="*this">
+            🏆 {{name}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 结束活动 -->
+  <view class="end-section" wx:if="{{drawState === 'idle'}}">
+    <view class="btn btn-sm btn-danger btn-round" bindtap="endActivity">
+      结束活动
+    </view>
+  </view>
+</view>

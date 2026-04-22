@@ -1,0 +1,84 @@
+.prize-card {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.prize-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6rpx;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent), var(--primary));
+}
+
+.prize-level {
+  margin-right: 16rpx;
+}
+
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56rpx;
+  height: 40rpx;
+  padding: 0 12rpx;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.prize-icon {
+  font-size: 56rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.prize-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.prize-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4rpx;
+}
+
+.prize-qty {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.prize-desc {
+  font-size: 22rpx;
+  color: var(--text-muted);
+  margin-top: 4rpx;
+}
+
+/* 紧凑模式 */
+.compact {
+  padding: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.compact .prize-icon {
+  font-size: 40rpx;
+  margin-right: 12rpx;
+}
+
+.compact .prize-name {
+  font-size: 26rpx;
+}

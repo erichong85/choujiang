@@ -1,0 +1,199 @@
+.hero {
+  position: relative;
+  padding: 80rpx 0 60rpx;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-decoration {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+}
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.08;
+}
+
+.c1 {
+  width: 300rpx; height: 300rpx;
+  background: var(--primary);
+  top: -80rpx; right: -60rpx;
+  animation: float 6s ease-in-out infinite;
+}
+
+.c2 {
+  width: 200rpx; height: 200rpx;
+  background: var(--accent);
+  top: 40rpx; left: -40rpx;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+.c3 {
+  width: 150rpx; height: 150rpx;
+  background: var(--primary-light);
+  bottom: -30rpx; right: 60rpx;
+  animation: float 5s ease-in-out infinite 1s;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-emoji {
+  width: 120rpx;
+  height: 120rpx;
+  display: block;
+  margin: 0 auto 16rpx;
+  animation: float 3s ease-in-out infinite;
+}
+
+.hero-title {
+  font-size: 60rpx;
+  font-weight: 900;
+  display: block;
+  background: linear-gradient(135deg, var(--text-primary), var(--accent));
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 12rpx;
+}
+
+.hero-subtitle {
+  font-size: 28rpx;
+  color: var(--text-muted);
+  display: block;
+}
+
+/* 入口卡片 */
+.entry-cards {
+  margin-top: 20rpx;
+}
+
+.entry-card {
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 36rpx 32rpx;
+  margin-bottom: 24rpx;
+  border: 1rpx solid var(--border);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.entry-card:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-lg);
+}
+
+.entry-icon-wrap {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.admin-icon-wrap {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.15), rgba(79, 70, 229, 0.05));
+}
+
+.user-icon-wrap {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.05));
+}
+
+.entry-icon-img {
+  width: 56rpx;
+  height: 56rpx;
+  display: block;
+}
+
+.entry-info {
+  flex: 1;
+}
+
+.entry-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.entry-desc {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  display: block;
+}
+
+.entry-arrow {
+  font-size: 36rpx;
+  color: var(--text-muted);
+  margin-left: 12rpx;
+}
+
+/* 快速提示 */
+.quick-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  margin: 16rpx 0 40rpx;
+}
+
+.tip-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--success);
+  margin-right: 12rpx;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+/* 特性网格 */
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.feature-item {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 28rpx 20rpx;
+  text-align: center;
+  border: 1rpx solid var(--border);
+  box-sizing: border-box;
+}
+
+.feature-icon-img {
+  width: 64rpx;
+  height: 64rpx;
+  display: block;
+  margin: 0 auto 12rpx;
+}
+
+.feature-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.feature-desc {
+  font-size: 22rpx;
+  color: var(--text-muted);
+  display: block;
+}

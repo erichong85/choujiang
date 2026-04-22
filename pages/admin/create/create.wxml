@@ -1,0 +1,206 @@
+<view class="container">
+  <!-- 进度指示 -->
+  <view class="steps">
+    <view class="step {{currentStep >= 1 ? 'active' : ''}}" bindtap="goStep" data-step="1">
+      <view class="step-dot">1</view>
+      <text class="step-label">基本信息</text>
+    </view>
+    <view class="step-line {{currentStep >= 2 ? 'active' : ''}}"></view>
+    <view class="step {{currentStep >= 2 ? 'active' : ''}}" bindtap="goStep" data-step="2">
+      <view class="step-dot">2</view>
+      <text class="step-label">奖品配置</text>
+    </view>
+    <view class="step-line {{currentStep >= 3 ? 'active' : ''}}"></view>
+    <view class="step {{currentStep >= 3 ? 'active' : ''}}" bindtap="goStep" data-step="3">
+      <view class="step-dot">3</view>
+      <text class="step-label">抽奖规则</text>
+    </view>
+  </view>
+
+  <!-- Step 1: 基本信息 -->
+  <view class="step-content" wx:if="{{currentStep === 1}}">
+    <view class="card">
+      <view class="form-group">
+        <view class="form-label">活动名称 <text class="required">*</text></view>
+        <input
+          class="form-input"
+          placeholder="例如：2026年会大抽奖"
+          value="{{form.name}}"
+          bindinput="onInput"
+          data-field="name"
+          maxlength="30"
+        />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">活动描述</view>
+        <textarea
+          class="form-textarea"
+          placeholder="活动说明、规则简介..."
+          value="{{form.description}}"
+          bindinput="onInput"
+          data-field="description"
+          maxlength="200"
+        />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">开始时间 <text class="required">*</text></view>
+        <picker mode="date" value="{{form.startDate}}" bindchange="onDateChange" data-field="startDate">
+          <view class="form-input picker-display">
+            {{form.startDate || '选择日期'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">结束时间 <text class="required">*</text></view>
+        <picker mode="date" value="{{form.endDate}}" start="{{form.startDate}}" bindchange="onDateChange" data-field="endDate">
+          <view class="form-input picker-display">
+            {{form.endDate || '选择日期'}}
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- Step 2: 奖品配置 -->
+  <view class="step-content" wx:if="{{currentStep === 2}}">
+    <view class="card" wx:for="{{form.prizes}}" wx:key="index">
+      <view class="prize-header">
+        <text class="card-title">{{index + 1}}等奖</text>
+        <view class="btn btn-sm btn-danger" catchtap="removePrize" data-index="{{index}}" wx:if="{{form.prizes.length > 1}}">
+          删除
+        </view>
+      </view>
+      <view class="form-group">
+        <view class="form-label">奖品名称 <text class="required">*</text></view>
+        <input
+          class="form-input"
+          placeholder="如：iPhone 16 Pro"
+          value="{{item.name}}"
+          bindinput="onPrizeInput"
+          data-index="{{index}}"
+          data-field="name"
+          maxlength="20"
+        />
+      </view>
+      <view class="form-group">
+        <view class="form-label">数量 <text class="required">*</text></view>
+        <input
+          class="form-input"
+          type="number"
+          placeholder="中奖人数"
+          value="{{item.quantity}}"
+          bindinput="onPrizeInput"
+          data-index="{{index}}"
+          data-field="quantity"
+        />
+      </view>
+      <view class="form-group">
+        <view class="form-label">说明</view>
+        <input
+          class="form-input"
+          placeholder="领奖须知/备注（选填）"
+          value="{{item.description}}"
+          bindinput="onPrizeInput"
+          data-index="{{index}}"
+          data-field="description"
+          maxlength="100"
+        />
+      </view>
+    </view>
+
+    <view class="btn btn-outline btn-round add-prize-btn" bindtap="addPrize" wx:if="{{form.prizes.length < 10}}">
+      ＋ 添加奖品等级
+    </view>
+
+    <!-- 参与奖开关 -->
+    <view class="card participation-card">
+      <view class="flex-between">
+        <view>
+          <text class="card-title">参与奖</text>
+          <text class="card-desc">未中任何奖的参与者自动获得</text>
+        </view>
+        <switch checked="{{form.hasParticipationPrize}}" bindchange="toggleParticipationPrize" color="#4f46e5" />
+      </view>
+      <view class="form-group" wx:if="{{form.hasParticipationPrize}}" style="margin-top: 20rpx;">
+        <input
+          class="form-input"
+          placeholder="参与奖名称，如：精美小礼品"
+          value="{{form.participationPrizeName}}"
+          bindinput="onInput"
+          data-field="participationPrizeName"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- Step 3: 抽奖规则 -->
+  <view class="step-content" wx:if="{{currentStep === 3}}">
+    <view class="card">
+      <view class="form-group">
+        <view class="form-label">每轮抽取人数</view>
+        <input
+          class="form-input"
+          type="number"
+          placeholder="1"
+          value="{{form.drawCountPerRound}}"
+          bindinput="onInput"
+          data-field="drawCountPerRound"
+        />
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="switch-row">
+        <view class="switch-info">
+          <text class="switch-title">允许重复中奖</text>
+          <text class="switch-desc">同一人是否可多次获奖</text>
+        </view>
+        <switch checked="{{form.allowRepeatWin}}" bindchange="onSwitchChange" data-field="allowRepeatWin" color="#4f46e5" />
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="switch-row">
+        <view class="switch-info">
+          <text class="switch-title">已中奖者参与下轮</text>
+          <text class="switch-desc">关闭则已中奖者从奖池移除</text>
+        </view>
+        <switch checked="{{form.wonJoinNext}}" bindchange="onSwitchChange" data-field="wonJoinNext" color="#4f46e5" />
+      </view>
+    </view>
+
+    <!-- 预览摘要 -->
+    <view class="card summary-card">
+      <text class="card-title">📋 活动摘要</text>
+      <view class="summary-item">
+        <text class="summary-label">活动名称</text>
+        <text class="summary-value">{{form.name}}</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">活动时间</text>
+        <text class="summary-value">{{form.startDate}} ~ {{form.endDate}}</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">奖品等级</text>
+        <text class="summary-value">{{form.prizes.length}} 个等级</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">总奖品数</text>
+        <text class="summary-value">{{totalPrizeCount}} 份</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="btn btn-outline" bindtap="prevStep" wx:if="{{currentStep > 1}}">
+      上一步
+    </view>
+    <view class="btn btn-primary {{currentStep < 3 ? '' : 'btn-accent'}}" style="flex:1; margin-left: {{currentStep > 1 ? '16rpx' : '0'}};" bindtap="nextStep">
+      {{currentStep < 3 ? '下一步' : '🎉 发布活动'}}
+    </view>
+  </view>
+</view>

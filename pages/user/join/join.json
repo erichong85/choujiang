@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "prize-card": "/components/prize-card/prize-card"
+  },
+  "navigationBarTitleText": "活动详情"
+}

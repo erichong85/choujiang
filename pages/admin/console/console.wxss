@@ -1,0 +1,168 @@
+.console-page {
+  padding-bottom: 120rpx;
+}
+
+.console-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0 24rpx;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex: 1;
+}
+
+.act-title {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: var(--text-primary);
+  max-width: 400rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sound-toggle {
+  font-size: 40rpx;
+  padding: 8rpx;
+}
+
+/* 轮次进度 */
+.round-progress {
+  padding: 24rpx 32rpx;
+}
+
+.round-text {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.round-stats {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+/* 动画卡片 */
+.anim-card {
+  min-height: 400rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 奖品选择器 */
+.prize-selector {
+  margin-top: 16rpx;
+}
+
+.prize-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  margin-bottom: 12rpx;
+  background: rgba(255, 255, 255, 0.03);
+  border: 2rpx solid var(--border);
+  border-radius: var(--radius);
+  transition: all 0.2s;
+}
+
+.prize-option.selected {
+  border-color: var(--accent);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.prize-option.exhausted {
+  opacity: 0.3;
+  pointer-events: none;
+  text-decoration: line-through;
+}
+
+.prize-opt-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.prize-opt-remain {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+/* 操作区 */
+.action-area {
+  padding: 24rpx 0;
+}
+
+/* 警告卡片 */
+.warning-card {
+  text-align: center;
+  font-size: 26rpx;
+}
+
+/* 历史记录 */
+.history-section {
+  margin-top: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+}
+
+.toggle-icon {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+.history-list {
+  animation: fadeIn 0.3s ease;
+}
+
+.history-item {
+  padding: 20rpx 24rpx;
+}
+
+.hist-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.hist-round {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--primary-light);
+}
+
+.hist-prize {
+  font-size: 26rpx;
+  color: var(--accent);
+}
+
+.hist-winners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.hist-winner {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-full);
+}
+
+.end-section {
+  text-align: center;
+  padding: 60rpx 0 40rpx;
+}

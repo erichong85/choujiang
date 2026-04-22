@@ -1,0 +1,79 @@
+.qr-page {
+  padding-bottom: 60rpx;
+}
+
+.info-card {
+  background: linear-gradient(135deg, var(--bg-card), rgba(79, 70, 229, 0.05));
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14rpx 0;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: var(--text-muted);
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.id-value {
+  color: var(--accent);
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.qr-card {
+  text-align: center;
+}
+
+.qr-display {
+  margin: 32rpx auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.qr-canvas {
+  width: 400rpx;
+  height: 400rpx;
+}
+
+.qr-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-lg);
+  border: 2rpx dashed var(--border);
+  margin-top: 16rpx;
+}
+
+.qr-id-display {
+  font-size: 40rpx;
+  font-weight: 800;
+  font-family: 'Courier New', monospace;
+  background: linear-gradient(135deg, var(--accent), var(--primary-light));
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 12rpx;
+  word-break: break-all;
+  text-align: center;
+}
+
+.qr-hint {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+.action-btns {
+  margin-top: 40rpx;
+}

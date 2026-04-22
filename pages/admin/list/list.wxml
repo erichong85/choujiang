@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">我的活动</text>
+    <text class="page-subtitle">管理你创建的所有抽奖活动</text>
+  </view>
+
+  <!-- 创建按钮 -->
+  <view class="btn btn-accent btn-lg btn-round create-btn" bindtap="goCreate">
+    <text>✨ 创建新活动</text>
+  </view>
+
+  <!-- 活动列表 -->
+  <view class="activity-list" wx:if="{{activities.length > 0}}">
+    <view
+      class="activity-card"
+      wx:for="{{activities}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="act-header">
+        <text class="act-name">{{item.name}}</text>
+        <text class="tag {{item.status === 'draft' ? 'tag-warning' : item.status === 'active' || item.status === 'published' ? 'tag-success' : 'tag-primary'}}">
+          {{statusMap[item.status]}}
+        </text>
+      </view>
+      <view class="act-meta">
+        <text class="meta-item">🎁 {{item.prizes.length}} 个奖品</text>
+        <text class="meta-item">👥 {{item.participantCount || 0}} 人参与</text>
+      </view>
+      <view class="act-time">
+        <text>{{item.startTime}} ~ {{item.endTime}}</text>
+      </view>
+      <view class="act-actions">
+        <view class="btn btn-sm btn-outline" catchtap="goConsole" data-id="{{item.id}}" wx:if="{{item.status === 'published' || item.status === 'active'}}">
+          🎯 抽奖控制台
+        </view>
+        <view class="btn btn-sm btn-outline" catchtap="goQrcode" data-id="{{item.id}}" wx:if="{{item.status !== 'draft'}}">
+          📱 二维码
+        </view>
+        <view class="btn btn-sm btn-danger" catchtap="deleteActivity" data-id="{{item.id}}" wx:if="{{item.status === 'draft'}}">
+          删除
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">🎪</text>
+    <text class="empty-text">还没有创建过活动\n点击上方按钮开始你的第一场抽奖</text>
+  </view>
+</view>

@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="qr-page" wx:if="{{activity}}">
+    <!-- 活动信息卡片 -->
+    <view class="card info-card">
+      <text class="card-title">🎉 活动已发布！</text>
+      <view class="divider"></view>
+      <view class="info-row">
+        <text class="info-label">活动名称</text>
+        <text class="info-value">{{activity.name}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">活动时间</text>
+        <text class="info-value">{{activity.startTime}} ~ {{activity.endTime}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">奖品等级</text>
+        <text class="info-value">{{activity.prizes.length}} 个</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">活动ID</text>
+        <text class="info-value id-value" bindtap="copyId">{{activity.id}} 📋</text>
+      </view>
+    </view>
+
+    <!-- 二维码区域 -->
+    <view class="qr-card card">
+      <text class="card-title">📱 参与者入口</text>
+      <text class="card-desc">将活动ID分享给参与者，在首页输入即可参与</text>
+      <view class="qr-display">
+        <!-- 扫码需要拼接特定前缀供小程序识别 -->
+        <image class="qr-canvas" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=lottery_activity:{{activity.id}}&margin=0" mode="aspectFit" show-menu-by-longpress="true"></image>
+        <view class="qr-placeholder" style="border:none; background:transparent;">
+          <text class="qr-id-display">{{activity.id}}</text>
+          <text class="qr-hint">参与者在此小程序首页「扫码参与」即可\n长按二维码可保存或转发</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-btns">
+      <view class="btn btn-primary btn-lg btn-round" bindtap="goConsole">
+        🎯 进入抽奖控制台
+      </view>
+      <view class="btn btn-outline btn-lg btn-round" bindtap="copyId" style="margin-top: 20rpx;">
+        📋 复制活动ID
+      </view>
+      <view class="btn btn-outline btn-lg btn-round" bindtap="goBack" style="margin-top: 20rpx;">
+        ← 返回活动列表
+      </view>
+    </view>
+  </view>
+</view>

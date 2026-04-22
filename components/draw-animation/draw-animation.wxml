@@ -1,0 +1,65 @@
+<view class="draw-animation">
+  <!-- 待机状态 -->
+  <view class="anim-idle" wx:if="{{state === 'idle'}}">
+    <view class="idle-circle">
+      <text class="idle-icon">🎯</text>
+    </view>
+    <text class="idle-text">选择奖品等级，开始抽奖</text>
+  </view>
+
+  <!-- 滚动中 -->
+  <view class="anim-spinning" wx:if="{{state === 'spinning'}}">
+    <view class="spinning-container">
+      <view
+        class="spinning-card"
+        wx:for="{{visibleCards}}"
+        wx:key="id"
+        style="animation-duration: {{speed}}ms"
+      >
+        <image
+          class="spinning-avatar"
+          src="{{item.avatarUrl || '/static/images/default-avatar.png'}}"
+          mode="aspectFill"
+        />
+        <text class="spinning-name">{{item.nickname}}</text>
+      </view>
+    </view>
+    <view class="spinning-glow"></view>
+  </view>
+
+  <!-- 揭晓结果 -->
+  <view class="anim-result" wx:if="{{state === 'result'}}">
+    <!-- 烟花特效背景 -->
+    <view class="fireworks">
+      <view class="firework fw1"></view>
+      <view class="firework fw2"></view>
+      <view class="firework fw3"></view>
+      <view class="firework fw4"></view>
+      <view class="firework fw5"></view>
+      <view class="firework fw6"></view>
+    </view>
+    <!-- 中奖者展示 -->
+    <view class="winners-display">
+      <view
+        class="winner-card"
+        wx:for="{{winners}}"
+        wx:key="id"
+        style="animation-delay: {{index * 200}}ms"
+      >
+        <view class="winner-avatar-wrap {{isGrandPrize ? 'grand' : ''}}">
+          <image
+            class="winner-avatar"
+            src="{{item.avatarUrl || '/static/images/default-avatar.png'}}"
+            mode="aspectFill"
+          />
+          <view class="winner-crown" wx:if="{{isGrandPrize}}">👑</view>
+        </view>
+        <text class="winner-name">{{item.nickname}}</text>
+      </view>
+    </view>
+    <view class="result-prize">
+      <text class="result-prize-label">恭喜获得</text>
+      <text class="result-prize-name">{{prizeName}}</text>
+    </view>
+  </view>
+</view>

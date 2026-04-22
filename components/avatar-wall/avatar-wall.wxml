@@ -1,0 +1,25 @@
+<view class="avatar-wall">
+  <view class="wall-header">
+    <text class="wall-count">
+      <text class="count-number">{{participants.length}}</text> 人已参与
+    </text>
+  </view>
+  <view class="wall-grid">
+    <view
+      class="wall-item {{animateIndex === index ? 'highlight' : ''}}"
+      wx:for="{{displayList}}"
+      wx:key="id"
+      style="animation-delay: {{index * 50}}ms"
+    >
+      <image
+        class="wall-avatar"
+        src="{{item.avatarUrl || '/static/images/default-avatar.png'}}"
+        mode="aspectFill"
+      />
+      <text class="wall-name">{{item.nickname}}</text>
+    </view>
+    <view class="wall-item wall-item-more" wx:if="{{participants.length > maxDisplay}}">
+      <text class="more-text">+{{participants.length - maxDisplay}}</text>
+    </view>
+  </view>
+</view>

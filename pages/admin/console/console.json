@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "avatar-wall": "/components/avatar-wall/avatar-wall",
+    "draw-animation": "/components/draw-animation/draw-animation"
+  },
+  "navigationBarTitleText": "抽奖控制台"
+}
