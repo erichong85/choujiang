@@ -5,30 +5,30 @@
 
 /* CSS Variables */
 page {
-  --primary: #fa5151;
-  --primary-light: #ff7b7b;
-  --primary-dark: #d23a3a;
-  --accent: #ffc300;
-  --accent-light: #ffd54f;
-  --accent-dark: #ffa000;
-  --bg-dark: #f7f7f7;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f0f0f0;
-  --text-primary: #333333;
-  --text-secondary: #666666;
-  --text-muted: #999999;
-  --success: #07c160;
-  --danger: #fa5151;
-  --warning: #ffc300;
-  --border: #eeeeee;
-  --shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 8rpx 48rpx rgba(0, 0, 0, 0.5);
-  --radius: 16rpx;
-  --radius-lg: 24rpx;
+  --primary: #c96442;
+  --primary-light: #c96442;
+  --primary-dark: #b55636;
+  --accent: #d97757;
+  --accent-light: #d97757;
+  --accent-dark: #c16e53;
+  --bg-dark: #f5f4ed; /* Parchment base */
+  --bg-card: #faf9f5; /* Ivory */
+  --bg-card-hover: #e8e6dc; /* Warm Sand */
+  --text-primary: #141413; /* Anthropic Near Black */
+  --text-secondary: #5e5d59; /* Olive Gray */
+  --text-muted: #87867f; /* Stone Gray */
+  --success: #6c8a5a;
+  --danger: #b53333; /* Error Crimson */
+  --warning: #d97757;
+  --border: #f0eee6; /* Border Cream */
+  --shadow: rgba(0,0,0,0.05) 0 4rpx 24rpx;
+  --shadow-lg: rgba(0,0,0,0.08) 0 8rpx 32rpx;
+  --radius: 8rpx;
+  --radius-lg: 12rpx;
   --radius-full: 999rpx;
 
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  font-size: 30rpx;
   color: var(--text-primary);
   background: var(--bg-dark);
   line-height: 1.6;
@@ -100,39 +100,41 @@ page {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  color: #fff;
-  box-shadow: 0 4rpx 16rpx rgba(79, 70, 229, 0.4);
+  background: var(--primary);
+  color: #faf9f5;
+  box-shadow: 0 0 0 2rpx var(--primary);
 }
 
 .btn-primary:active {
   transform: scale(0.97);
   opacity: 0.9;
+  box-shadow: inset 0 0 0 2rpx rgba(0,0,0,0.15);
 }
 
 .btn-accent {
-  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
-  color: #fff;
-  box-shadow: 0 4rpx 16rpx rgba(245, 158, 11, 0.4);
+  background: #e8e6dc;
+  color: #4d4c48;
+  box-shadow: 0 0 0 2rpx #d1cfc5;
 }
 
 .btn-accent:active {
   transform: scale(0.97);
   opacity: 0.9;
+  box-shadow: inset 0 0 0 2rpx rgba(0,0,0,0.15);
 }
 
 .btn-outline {
   background: transparent;
-  border: 2rpx solid var(--primary-light);
-  color: var(--primary-light);
+  border: 2rpx solid #30302e;
+  color: #141413;
 }
 
 .btn-outline:active {
-  background: rgba(79, 70, 229, 0.1);
+  background: rgba(0, 0, 0, 0.05);
 }
 
 .btn-danger {
-  background: linear-gradient(135deg, #dc2626, var(--danger));
+  background: var(--danger);
   color: #fff;
 }
 
